@@ -1,19 +1,25 @@
 prices.csv :
-1022 rows
-8 columns
 
-Data types of each column:
-date                  str
-ticker                str
-open              float64
-high              float64
-low               float64
-close             float64
-volume            float64
-adjusted_close    float64
+Column name            Data type
+date              datetime64[us]
+ticker                       str
+open                     float64
+high                     float64
+low                      float64
+close                    float64
+volume                   float64
+adjusted_close           float64
 
-Multiple NaN/missing values were found in the volume and adjusted_close columns. Rows with NaN/missing values were removed.
-There was one duplicate (date, ticker) row that was removed.
+In total, the original prices dataset contains 1022 rows, 8 columns, and 8 unique tickers in the 'ticker' column.
+
+There are 8 missing values in the volume column and 5 missing values in the adjusted_close column. I decided that a row with a missing adjusted_close indicates that the value in the close column was correct and did not need to be adjusted. I also decided that missing volumes do not impact the validity of the prices in the row. This means that no rows were removed due to missing volume or adjusted_close values.
+
+There was one duplicate row that was removed:
+date		ticker	open		high		low			close		volume		adjusted_close
+2025-02-27	ALFA	155.680926	157.111794	152.305743	154.996454	4953038.0	155.018004
+
+This was the only row with a duplicate (date, ticker) key.
+
 
 There was one bad closing value that was adjusted to a sensible value:
 date              2025-04-10 00:00:00
@@ -27,6 +33,36 @@ adjusted_close              67.432813
 
 This row was kept in because the adjusted_close is sensible.
 
-All prices are positive, and all OHLC relationships are valid (if you use the adjusted_close price instead of close)
+Three dates are missing one ticker: 2025-02-03, 2025-02-04, 2025-02-05. These missing prices don't invalidate the prices for the other tickers on these dates.
+
+OHLC relationships tested:
+ - All prices are positive
+ - high is greater than low, open, close, and adjusted_close
+ - low is less than high, open, close, and adjusted_close
+All OHLC relationships are valid, execpt for the aforementioned row with an unreasonable close value. If you use the adjusted_close price instead of close for this row, then the OHLC relationships are valid.
 
 I sorted the cleaned data primarily by date and then secondarily by ticker and saved it to clean_prices.csv
+
+
+---
+
+
+benchmark.csv :
+
+Column               Data type
+date            datetime64[us]
+benchmark                  str
+close                  float64
+daily_return           float64
+
+The data has 128 rows and 4 columns. The benchmark column only has one distinct value: SPX.
+
+The are two missing values in the daily_return column. I first verified that `daily return = today's closing price / yesterday's closing price` for every row except for the first row (as there is no yesterday's price) and the NaN rows. I then replaced the NaNs with the expected value from the daily return calculation.
+
+I verified that all of the closing prices are reasonably close to each other (there are no outlier data points). An outlier doesn't necessarily signify an error - just something to investigate. The mean closing price is 5514.036009279101 and the standard deviation is 138.25877313919668.
+
+I also verified that the data is sorted by date. I saved the final cleaned dataset to clean_benchmark.csv
+
+
+---
+
