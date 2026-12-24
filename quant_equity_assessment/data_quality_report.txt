@@ -1,0 +1,32 @@
+prices.csv :
+1022 rows
+8 columns
+
+Data types of each column:
+date                  str
+ticker                str
+open              float64
+high              float64
+low               float64
+close             float64
+volume            float64
+adjusted_close    float64
+
+Multiple NaN/missing values were found in the volume and adjusted_close columns. Rows with NaN/missing values were removed.
+There was one duplicate (date, ticker) row that was removed.
+
+There was one bad closing value that was adjusted to a sensible value:
+date              2025-04-10 00:00:00
+ticker                           CRWN
+open                        67.538776
+high                        67.616744
+low                         66.889058
+close                      303.427641
+volume                      3211845.0
+adjusted_close              67.432813
+
+This row was kept in because the adjusted_close is sensible.
+
+All prices are positive, and all OHLC relationships are valid (if you use the adjusted_close price instead of close)
+
+I sorted the cleaned data primarily by date and then secondarily by ticker and saved it to clean_prices.csv

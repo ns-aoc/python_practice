@@ -1,0 +1,10 @@
+ticker,company_name,sector,exchange,country,currency,ipo_date,shares_outstanding_m,market_cap_bucket,beta
+ALFA,Alpha Systems,Technology,NASDAQ,US,USD,2016-04-12,420,Large,1.25
+BRVO,Bravo Retail,Consumer,NYSE,US,USD,2008-09-18,850,Large,0.82
+CRWN,Crown Energy,Energy,NYSE,US,USD,2012-02-03,610,Large,1.1
+DART,Dart Logistics,Industrials,NASDAQ,US,USD,2019-07-22,290,Mid,1.35
+ELIO,Elio Health,Healthcare,NASDAQ,US,USD,2014-11-05,500,Large,0.75
+FJRD,Fjord Industrials,Industrials,NYSE,US,USD,2001-06-14,740,Large,0.95
+GLXY,Galaxy Media,,NASDAQ,US,USD,2017-03-29,380,Mid,1.4
+HARB,Harbor Finance,Financials,NYSE,US,USD,1998-10-01,920,Large,1.05
+BRVO,Bravo Retail,Consumer,NYSE,US,USD,2008-09-18,850,Large,0.82
