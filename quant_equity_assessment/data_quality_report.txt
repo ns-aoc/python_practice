@@ -21,7 +21,7 @@ date		ticker	open		high		low			close		volume		adjusted_close
 This was the only row with a duplicate (date, ticker) key.
 
 
-There was one bad closing value that was adjusted to a sensible value:
+There was one unreasonable closing value that had a sensible adjusted_close.
 date              2025-04-10 00:00:00
 ticker                           CRWN
 open                        67.538776
@@ -30,15 +30,14 @@ low                         66.889058
 close                      303.427641
 volume                      3211845.0
 adjusted_close              67.432813
-
 This row was kept in because the adjusted_close is sensible.
 
-Three dates are missing one ticker: 2025-02-03, 2025-02-04, 2025-02-05. These missing prices don't invalidate the prices for the other tickers on these dates.
+Three dates are missing one ticker: 2025-02-03, 2025-02-04, 2025-02-05. The ticker that's missing on all three days is 'DART'. The missing prices for 'DART' don't invalidate the prices for the other tickers on these dates.
 
 OHLC relationships tested:
  - All prices are positive
- - high is greater than low, open, close, and adjusted_close
- - low is less than high, open, close, and adjusted_close
+ - high is greater than low, open, and close
+ - low is less than high, open, and close
 All OHLC relationships are valid, execpt for the aforementioned row with an unreasonable close value. If you use the adjusted_close price instead of close for this row, then the OHLC relationships are valid.
 
 I sorted the cleaned data primarily by date and then secondarily by ticker and saved it to clean_prices.csv
@@ -66,3 +65,45 @@ I also verified that the data is sorted by date. I saved the final cleaned datas
 
 ---
 
+
+fundamentals.csv
+
+Column name                Data type
+ticker                           str
+fiscal_period         datetime64[us]
+revenue_m                    float64
+operating_income_m           float64
+net_income_m                 float64
+total_debt_m                 float64
+free_cash_flow_m             float64
+eps                          float64
+
+There are 8 unique tickers and 3 unique fiscal periods. Every fiscal period has data for 8 tickers, and each ticker has data for 3 fiscal periods. The tickers and fiscal periods are already sorted.
+
+This file was small enough to just spot check: there's one missing value in the free_cash_flow_m column, but I decided not to remove the row since there is still good data in the rest of the columns and we can use that data and just ignore the free_cash_flow_m column for that one row.
+
+I decided that there was no data to change, so I didn't make a clean_fundamentals.csv
+
+
+---
+
+
+security_master.csv
+
+Column name                  Data type
+ticker                             str
+company_name                       str
+sector                             str
+exchange                           str
+country                            str
+currency                           str
+ipo_date                datetime64[us]
+shares_outstanding_m             int64
+market_cap_bucket                  str
+beta                           float64
+
+There was one duplicate row that I removed. There is one NaN value in sector, which I decided to leave in because that data is not relevant for the analyses we will be doing.
+
+All values of shares_outstanding_m are non-negative. 
+
+I sorted the data and saved it to clean_security_master.csv
